@@ -487,3 +487,4 @@ def test_agendador_celery_beat_dinamico_para_multiplos_feeds() -> None:
     assert schedule["coletar_feed_g1_brasil"]["options"] == {"queue": "rss.discovery"}
     assert schedule["coletar_feed_g1_economia"]["schedule"] == 240.0
     assert app_celery.conf.timezone == "America/Sao_Paulo"
+
