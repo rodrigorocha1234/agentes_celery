@@ -14,3 +14,5 @@
 /trino_catalog
 /trino_data
 *.pyc
+volumes/*
+src/pipeline_noticias.egg-info/*

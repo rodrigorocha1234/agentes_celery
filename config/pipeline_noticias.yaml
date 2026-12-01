@@ -1,0 +1,59 @@
+# Configuração não secreta do pipeline G1 RSS -> DOCX -> RustFS.
+# Segredos (senhas PostgreSQL/RabbitMQ, chaves RustFS e tokens LLM) devem vir exclusivamente do ambiente.
+
+ambiente: desenvolvimento
+fuso_horario: America/Sao_Paulo
+
+banco:
+  host: 127.0.0.1
+  porta: 5433
+  nome_banco: enl_operacional
+  usuario: enl_postgres
+  tamanho_pool: 5
+  estouro_maximo_pool: 10
+  timeout_conexao_segundos: 10
+  ecoar_sql: false
+
+storage:
+  endpoint_url: http://127.0.0.1:9010
+  regiao: us-east-1
+  bucket_documentos: g1-noticias-docx
+  prefixo_objetos: documentos
+  usar_path_style: true
+
+filas:
+  descoberta_rss: rss.discovery
+  extracao_noticias: news.scraping
+  validacao_noticias: news.validation
+  geracao_documentos: news.documents
+  armazenamento_objetos: news.storage
+  recuperacao_incidentes: news.recovery
+
+feeds:
+  - codigo_feed: g1_brasil
+    nome_feed: G1 Brasil
+    url_rss: https://g1.globo.com/rss/g1/brasil/
+    ativo: true
+    intervalo_segundos: 300
+    nivel_autorizacao: somente_metadados
+    hostnames_permitidos:
+      - g1.globo.com
+
+  - codigo_feed: g1_economia
+    nome_feed: G1 Economia
+    url_rss: https://g1.globo.com/rss/g1/economia/
+    ativo: true
+    intervalo_segundos: 300
+    nivel_autorizacao: somente_metadados
+    hostnames_permitidos:
+      - g1.globo.com
+
+  - codigo_feed: g1_tecnologia
+    nome_feed: G1 Tecnologia
+    url_rss: https://g1.globo.com/rss/g1/tecnologia/
+    ativo: true
+    intervalo_segundos: 300
+    nivel_autorizacao: somente_metadados
+    hostnames_permitidos:
+      - g1.globo.com
+
