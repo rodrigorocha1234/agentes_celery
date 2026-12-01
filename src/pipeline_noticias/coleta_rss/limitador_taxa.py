@@ -51,3 +51,4 @@ class LimitadorTaxa:
                     agora = self._relogio()
             self._ultimo_acesso[host_normalizado] = agora
             return espera
+

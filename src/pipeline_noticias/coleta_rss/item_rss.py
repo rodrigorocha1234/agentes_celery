@@ -26,3 +26,4 @@ class ItemRss:
             raise ErroValidacao("A URL canônica do item RSS deve usar HTTPS.")
         if not self.titulo.strip():
             raise ErroValidacao("O título do item RSS não pode ser vazio.")
+

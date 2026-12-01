@@ -70,3 +70,4 @@ class NormalizadorUrl:
         query_normalizada = urlencode(pares_filtrados)
 
         return urlunsplit(("https", netloc, caminho, query_normalizada, ""))
+

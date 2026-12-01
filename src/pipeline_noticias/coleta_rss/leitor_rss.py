@@ -273,3 +273,4 @@ class LeitorRss:
         if convertida.tzinfo is None:
             return convertida.replace(tzinfo=UTC)
         return convertida.astimezone(UTC)
+

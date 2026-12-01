@@ -20,3 +20,4 @@ class ResultadoColeta:
     itens_invalidos: int
     sucesso: bool
     mensagem_erro: str | None = None
+

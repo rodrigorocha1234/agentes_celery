@@ -240,3 +240,4 @@ class ServicoColeta:
             itens_invalidos=itens_invalidos,
             sucesso=True,
         )
+
